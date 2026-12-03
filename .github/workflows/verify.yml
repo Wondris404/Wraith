@@ -1,0 +1,17 @@
+name: Verify Wraith frontend
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - run: node --test tests/terminalOutput.test.mjs tests/recentLines.test.mjs
+      - run: pnpm build

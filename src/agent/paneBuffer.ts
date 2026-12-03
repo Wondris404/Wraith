@@ -1,5 +1,6 @@
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";
 import { splitAgentCompletionMarkers } from "./commandMarker";
+import { readRecentLines } from "./recentLines";
 
 export interface PaneOutputSubscription {
   unlisten: UnlistenFn;
@@ -38,11 +39,7 @@ export class PaneBufferStore {
 
   read(id: string, lines?: number): string {
     const raw = this.buffers.get(id) ?? "";
-    if (!raw) return "";
-    const normalized = raw.replace(/\r\n?/g, "\n");
-    const allLines = normalized.split("\n");
-    if (lines === undefined || lines >= allLines.length) return normalized;
-    return allLines.slice(-lines).join("\n");
+    return readRecentLines(raw, lines);
   }
 
   has(id: string): boolean {
