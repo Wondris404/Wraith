@@ -8,6 +8,9 @@ const MOVE_IMMEDIATELY_BEFORE_SHOW = /\x1b\[[0-9;]*[ABCDEFGHfd]$/;
  * not paint yet, because painting it would make the cursor flicker.
  */
 export function shouldWaitForCursorCorrection(data: string): boolean {
+  // Plain output cannot contain a complete or partial cursor escape.
+  if (!data.includes("\x1b")) return false;
+
   for (let length = 1; length < CURSOR_SHOW.length; length += 1) {
     if (data.endsWith(CURSOR_SHOW.slice(0, length))) return true;
   }
