@@ -36,3 +36,9 @@ test("renders a complete TUI frame without delay", () => {
   assert.equal(shouldWaitForCursorCorrection(frame), false);
   assert.equal(shouldWaitForCursorCorrection("i"), false);
 });
+
+test("writes large plain output immediately and still waits on a trailing ESC", () => {
+  const ordinaryOutput = "status output\r\n".repeat(4096);
+  assert.equal(shouldWaitForCursorCorrection(ordinaryOutput), false);
+  assert.equal(shouldWaitForCursorCorrection(ordinaryOutput + "\x1b"), true);
+});
